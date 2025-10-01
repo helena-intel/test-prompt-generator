@@ -55,13 +55,14 @@ ADDITIONAL_PREFIXES = {
 
 def generate_prompt_from_text(tokenizer, num_tokens, source_text, prefix, additional_prefixes, no_length_check=False):
     new_prefix = prefix
+    source_text += source_text
     new_source_text = new_prefix.strip() + " " + source_text if prefix is not None else source_text
     inputs = tokenizer(new_source_text)
 
     tokens = inputs["input_ids"]
     total_tokens = len(tokens)
     if num_tokens > total_tokens:
-        raise ValueError(f"Cannot generate prompt with {max(num_tokens)} tokens; the source text contains {total_tokens} tokens.")
+        raise ValueError(f"Cannot generate prompt with {num_tokens} tokens; the source text contains {total_tokens} tokens.")
 
     num_tokens_from_source = num_tokens
     if tokenizer("hello")["input_ids"][-1] in tokenizer.all_special_ids:
